@@ -110,6 +110,14 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000), sign in, and create a link. **Copy** uses the current site's origin, so links copied from localhost are for local use. Use a publicly accessible deployment to share links with others.
 
+## Continuous integration
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pull requests and pushes to `master`. You can also start it from **Actions → CI → Run workflow** once the workflow is on the default branch.
+
+CI installs locked dependencies on Node.js 22, validates the Prisma schema, generates Prisma Client, runs ESLint, and builds Next.js with TypeScript checks. It applies migrations to a fresh PostgreSQL 16 database and fails if the resulting schema differs from `prisma/schema.prisma`.
+
+The database lasts for one job. CI requires no Clerk keys or Neon credentials and does not deploy the app.
+
 ## Contributing
 
 1. Fork the repository, clone your fork, and follow the local setup steps.
