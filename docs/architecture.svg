@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1190" viewBox="0 0 1160 1190" font-family="Arial, sans-serif">
+<title>Shortlink request and response sequence</title>
+<rect width="1160" height="1190" fill="white"/>
+<path d="M150 105v894" stroke="#cad2df" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M580 105v894" stroke="#cad2df" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M1010 105v894" stroke="#cad2df" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="20" y="21" width="260" height="78" rx="12" fill="#f3f6fc" stroke="#1c2640" stroke-width="2"/>
+<text x="150" y="51" text-anchor="middle" font-size="20" fill="#1c2640">Client</text>
+<text x="150" y="76" text-anchor="middle" font-size="18" fill="#1c2640">Web browser</text>
+<rect x="420" y="21" width="320" height="78" rx="12" fill="#f3f6fc" stroke="#1c2640" stroke-width="2"/>
+<text x="580" y="51" text-anchor="middle" font-size="20" fill="#1c2640">Next.js server</text>
+<text x="580" y="76" text-anchor="middle" font-size="18" fill="#1c2640">App Router + Clerk</text>
+<rect x="880" y="21" width="260" height="78" rx="12" fill="#f3f6fc" stroke="#1c2640" stroke-width="2"/>
+<text x="1010" y="51" text-anchor="middle" font-size="20" fill="#1c2640">PostgreSQL</text>
+<text x="1010" y="76" text-anchor="middle" font-size="18" fill="#1c2640">Link table via Prisma</text>
+<rect x="20" y="128" width="1120" height="48" rx="12" fill="#f0ecff" stroke="#f0ecff" stroke-width="2"/>
+<text x="40" y="159" text-anchor="start" font-size="22" fill="#6143bf">01    Create a short link    /    Signed-in owner</text>
+<text x="365" y="211" text-anchor="middle" font-size="19" fill="#6143bf">POST /dashboard   ·   createLink(form)</text>
+<path d="M156 222H574" stroke="#6143bf" stroke-width="2" /><path d="M563 216L574 222l-11 6" fill="none" stroke="#6143bf" stroke-width="2"/>
+<text x="365" y="248" text-anchor="middle" font-size="18" fill="#475670">url = https://example.org/guide</text>
+<text x="365" y="272" text-anchor="middle" font-size="18" fill="#475670">alias = guide</text>
+<rect x="380" y="299" width="400" height="105" rx="12" fill="#f9f7ff" stroke="#6143bf" stroke-width="2"/>
+<text x="580" y="329" text-anchor="middle" font-size="20" fill="#6143bf">Read userId from the Clerk session</text>
+<text x="580" y="354" text-anchor="middle" font-size="18" fill="#1c2640">Validate HTTP(S) URL and alias</text>
+<text x="580" y="381" text-anchor="middle" font-size="18" fill="#1c2640">Use alias or generate an 8-character code</text>
+<text x="795" y="440" text-anchor="middle" font-size="19" fill="#6143bf">Prisma   ·   INSERT INTO "Link"</text>
+<path d="M586 451H1004" stroke="#6143bf" stroke-width="2" /><path d="M993 445L1004 451l-11 6" fill="none" stroke="#6143bf" stroke-width="2"/>
+<rect x="762" y="471" width="370" height="132" rx="12" fill="#f9f7ff" stroke="#6143bf" stroke-width="2"/>
+<text x="947" y="501" text-anchor="middle" font-size="20" fill="#6143bf">Stored row</text>
+<text x="947" y="526" text-anchor="middle" font-size="18" fill="#1c2640">ownerId = user_123    ·    code = guide</text>
+<text x="947" y="553" text-anchor="middle" font-size="18" fill="#1c2640">url = https://example.org/guide</text>
+<text x="947" y="580" text-anchor="middle" font-size="18" fill="#1c2640">clicks = 0    ·    id and createdAt set</text>
+<text x="795" y="633" text-anchor="middle" font-size="19" fill="#6143bf">Insert succeeds   ·   code is unique</text>
+<path d="M1004 644H586" stroke="#6143bf" stroke-width="2" stroke-dasharray="7 5"/><path d="M597 638L586 644l11 6" fill="none" stroke="#6143bf" stroke-width="2"/>
+<text x="365" y="669" text-anchor="middle" font-size="19" fill="#6143bf">Refresh /dashboard with the new row</text>
+<path d="M574 680H156" stroke="#6143bf" stroke-width="2" stroke-dasharray="7 5"/><path d="M167 674L156 680l11 6" fill="none" stroke="#6143bf" stroke-width="2"/>
+<rect x="27" y="488" width="448" height="105" rx="12" fill="#f9f7ff" stroke="#6143bf" stroke-width="2"/>
+<text x="251" y="518" text-anchor="middle" font-size="20" fill="#6143bf">If the code is taken</text>
+<text x="251" y="543" text-anchor="middle" font-size="18" fill="#1c2640">Custom alias → show an error</text>
+<text x="251" y="570" text-anchor="middle" font-size="18" fill="#1c2640">Generated code → retry, up to 5 attempts</text>
+<rect x="36" y="704" width="482" height="78" rx="12" fill="#f9f7ff" stroke="#6143bf" stroke-width="2"/>
+<text x="277" y="734" text-anchor="middle" font-size="20" fill="#6143bf">Copy builds the URL in the browser</text>
+<text x="277" y="759" text-anchor="middle" font-size="18" fill="#1c2640">origin + /guide   →   https://s.example/guide</text>
+<rect x="20" y="810" width="1120" height="48" rx="12" fill="#ddf6f1" stroke="#ddf6f1" stroke-width="2"/>
+<text x="40" y="841" text-anchor="start" font-size="22" fill="#006e65">02    Open the short link    /    Any visitor</text>
+<text x="365" y="895" text-anchor="middle" font-size="19" fill="#006e65">GET /guide   ·   public /[code] route</text>
+<path d="M156 906H574" stroke="#006e65" stroke-width="2" /><path d="M563 900L574 906l-11 6" fill="none" stroke="#006e65" stroke-width="2"/>
+<text x="795" y="938" text-anchor="middle" font-size="19" fill="#006e65">Increment clicks where code = guide</text>
+<path d="M586 949H1004" stroke="#006e65" stroke-width="2" /><path d="M993 943L1004 949l-11 6" fill="none" stroke="#006e65" stroke-width="2"/>
+<text x="795" y="979" text-anchor="middle" font-size="19" fill="#006e65">Return URL in the same update</text>
+<path d="M1004 990H586" stroke="#006e65" stroke-width="2" stroke-dasharray="7 5"/><path d="M597 984L586 990l11 6" fill="none" stroke="#006e65" stroke-width="2"/>
+<text x="365" y="1019" text-anchor="middle" font-size="19" fill="#006e65">302 Found   ·   Location header</text>
+<path d="M574 1030H156" stroke="#006e65" stroke-width="2" stroke-dasharray="7 5"/><path d="M167 1024L156 1030l11 6" fill="none" stroke="#006e65" stroke-width="2"/>
+<text x="365" y="1057" text-anchor="middle" font-size="18" fill="#475670">https://example.org/guide</text>
+<rect x="747" y="1001" width="392" height="78" rx="12" fill="#f1fcfa" stroke="#006e65" stroke-width="2"/>
+<text x="943" y="1031" text-anchor="middle" font-size="20" fill="#006e65">Invalid or missing code</text>
+<text x="943" y="1056" text-anchor="middle" font-size="18" fill="#1c2640">Return 404 without a redirect</text>
+<text x="365" y="1113" text-anchor="middle" font-size="19" fill="#006e65">GET https://example.org/guide</text>
+<path d="M156 1124H574" stroke="#006e65" stroke-width="2" /><path d="M563 1118L574 1124l-11 6" fill="none" stroke="#006e65" stroke-width="2"/>
+<rect x="585" y="1090" width="320" height="78" rx="12" fill="#f1fcfa" stroke="#006e65" stroke-width="2"/>
+<text x="745" y="1120" text-anchor="middle" font-size="20" fill="#006e65">Destination website</text>
+<text x="745" y="1145" text-anchor="middle" font-size="18" fill="#1c2640">example.org</text>
+</svg>
