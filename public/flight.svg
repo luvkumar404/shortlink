@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none">
+<defs>
+<linearGradient id="wing" x2=".85" y2="1"><stop stop-color="#b6a1ff"/><stop offset="1" stop-color="#6940ef"/></linearGradient>
+<linearGradient id="tip" x2=".4" y2="1"><stop stop-color="#926bff"/><stop offset="1" stop-color="#522be0"/></linearGradient>
+</defs>
+<path d="M1 125C42 162 141 158 145 107C149 65 87 89 112 125S199 136 228 93" stroke="#9475fb" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<path d="M181 61L307 25L209 80Z" fill="url(#wing)" stroke="url(#wing)"/>
+<path d="M209 80L307 25L221 115Z" fill="#4624b8" stroke="#4624b8"/>
+<path d="M221 115L225 87L307 25Z" fill="#b19aff" stroke="#b19aff"/>
+<path d="M225 87L307 25L270 131Z" fill="url(#tip)" stroke="url(#tip)"/>
+<path d="M208 78L305 26" stroke="#d8c9ff" stroke-width="1.5"/>
+</g>
+<path id="star" d="M151 26Q152 39 163 40Q152 41 151 54Q149 41 139 40Q149 39 151 26" fill="#8863fc"/>
+<use href="#star" transform="translate(220 64) scale(.68)"/>
+<use href="#star" transform="translate(20 45) scale(.41)"/>
+<circle cx="240" cy="150" r="3" fill="#ae98ff"/>
+<circle cx="187" cy="26" r="3" fill="#fff"/>
+</svg>

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6845ed;
+}
+
+body {
+  min-height: 100vh;
+  color: #191934;
+  background: #f8f9fd;
+}
+
+.sky {
+  background:
+    radial-gradient(ellipse at 80% 10%, #dfdbff 0%, transparent 60%),
+    linear-gradient(#eeedff, #f8f9fd);
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#8874cf55 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 45% 72% at 77% 21%, black, transparent);
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e5e5f0;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #27196606, 0 2px 4px #27196604;
+}
+
+.landing-sky {
+  background: radial-gradient(ellipse 55% 90% at 78% 55%, #e1d9ff, transparent),
+    linear-gradient(115deg, #fcfbff, #f3f1ff);
+}
+
+.illustration-grid {
+  background-image: radial-gradient(#9681e077 1px, transparent 1.2px);
+  background-size: 19px 19px;
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 70%);
+}
